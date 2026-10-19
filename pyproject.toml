@@ -9,7 +9,7 @@ description = "Android setup and webpage-node relay service for urirun on port 8
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
-authors = [{ name = "if-uri" }]
+authors = [{ name = "dockuri" }]
 dependencies = ["urirun[host]>=0.4.88", "qrcode[pil]>=7"]
 
 [project.optional-dependencies]
@@ -17,7 +17,7 @@ test = ["pytest>=8"]
 
 [project.urls]
 Homepage = "https://connect.ifuri.com/services/android-node"
-Repository = "https://github.com/if-uri/urirun-service-android-node"
+Repository = "https://github.com/dockuri/urirun-service-android-node"
 
 [project.scripts]
 urirun-service-android-node = "urirun_service_android_node.core:main"
