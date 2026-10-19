@@ -1,5 +1,5 @@
 {
-  "repository": "if-uri/urirun-service-android-node",
+  "repository": "dockuri/urirun-service-android-node",
   "requiredChecks": [
     {
       "name": "governance / remote lifecycle",
