@@ -29,6 +29,7 @@ import socket
 import subprocess
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from importlib import metadata
 from typing import Sequence
 from urllib.parse import parse_qsl, quote, unquote, urlencode, urlsplit, urlunsplit
 import urllib.request
@@ -929,9 +930,25 @@ def _url_for(host: str | None, port: int | None) -> str:
 
 # --- CLI --------------------------------------------------------------------
 
+def _package_version() -> str:
+    try:
+        return metadata.version("urirun-service-android-node")
+    except metadata.PackageNotFoundError:
+        version_file = pathlib.Path(__file__).resolve().parents[1] / "VERSION"
+        if version_file.is_file():
+            return version_file.read_text(encoding="utf-8").strip()
+        return "0.0.0+local"
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="urirun-android-node",
                                      description="urirun Android node setup service")
+    parser.add_argument(
+        "-V",
+        "--version",
+        action="version",
+        version=f"%(prog)s {_package_version()}",
+    )
     sub = parser.add_subparsers(dest="cmd")
 
     srv = sub.add_parser("serve", help="start the service")
