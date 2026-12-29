@@ -34,8 +34,8 @@ include = ["urirun_service_android_node*"]
 urirun_service_android_node = ["service.manifest.json", "templates/*.html"]
 
 [tool.wellmanifest]
-standard = "0.20.165"
-revision = "d757476c2df0e8d100ad257b2242dd9bb80c12d1"
+standard = "0.20.187"
+revision = "e7895913f0be893087defc5517ccdee5f36a7b0f"
 gate = "project/governance-check.sh"
 
 [tool.pytest.ini_options]
